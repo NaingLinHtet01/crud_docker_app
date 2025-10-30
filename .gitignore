@@ -1,0 +1,50 @@
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyd
+*.so
+
+# Environment variables & secrets
+.env
+*.env
+
+# Virtual environment
+venv/
+.venv/
+
+# IDE/Editor settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Byte-compiled and backups
+*.swp
+*.swo
+
+# Docker
+*.pid
+docker-data/
+
+# Database files (if you ever mount local DB storage)
+pgdata/
+data/
+
+# Python packaging
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Jupyter notebook checkpoints (if you ever use notebook)
+.ipynb_checkpoints/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Node modules (if you add a frontend later)
+node_modules/

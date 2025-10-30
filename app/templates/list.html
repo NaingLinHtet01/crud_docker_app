@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Items</h1>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Quantity</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.description }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>
+        <form method="post" action="{{ url_for('checkout', item_id=item.id) }}" style="display:inline">
+          <button class="btn btn-sm btn-success" type="submit" {% if item.quantity <= 0 %}disabled{% endif %}>
+            Checkout 1
+          </button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="5" class="text-center">No items yet.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

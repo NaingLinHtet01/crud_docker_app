@@ -1,0 +1,31 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminadmin
+      POSTGRES_DB: appdb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"   # optional: expose postgres to host
+  web:
+    build: .
+    depends_on:
+      - db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminadmin
+      POSTGRES_DB: appdb
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      FLASK_SECRET: some-secret
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app:/usr/src/app/app  # live sync for local dev (optional)
+    # restart: always
+
+volumes:
+  db_data:
